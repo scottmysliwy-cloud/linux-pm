@@ -46,4 +46,37 @@ uninstall:
 	rm -rf $(DESTDIR)$(SYSCONFDIR)/power-mgmt
 	rm -f $(DESTDIR)$(SYSTEMD_UNIT_DIR)/power-mgmt.service
 
-.PHONY: all kernel daemon cli clean install uninstall
+test: all
+	@echo "========================================"
+	@echo "  Running Test Suite"
+	@echo "========================================"
+	@echo ""
+	@if [ -d tests ]; then \
+		cd tests && chmod +x *.sh 2>/dev/null || true; \
+		echo "Running compilation tests..."; \
+		./test-compile.sh || exit 1; \
+		echo ""; \
+		echo "Running USB tests..."; \
+		./test-usb.sh || exit 1; \
+		echo ""; \
+		echo "Running battery tests..."; \
+		./test-battery.sh || exit 1; \
+		echo ""; \
+		echo "========================================"; \
+		echo "All tests passed!"; \
+		echo "========================================"; \
+	else \
+		echo "Error: tests/ directory not found"; \
+		exit 1; \
+	fi
+
+test-quick: all
+	@echo "Running quick compilation test..."
+	@if [ -d tests ] && [ -f tests/test-compile.sh ]; then \
+		cd tests && chmod +x test-compile.sh && ./test-compile.sh; \
+	else \
+		echo "Error: test-compile.sh not found"; \
+		exit 1; \
+	fi
+
+.PHONY: all kernel daemon cli clean install uninstall test test-quick
