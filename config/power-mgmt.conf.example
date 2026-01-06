@@ -1,0 +1,102 @@
+# Power Management Daemon Configuration
+# Copy to /etc/power-mgmt/power-mgmt.conf and customize
+
+global = {
+    # Check interval in seconds
+    check_interval_sec = 1;
+
+    # Log level (0-7, 6=info, 7=debug)
+    log_level = 6;
+
+    # Dry run mode (test without making changes)
+    dry_run = false;
+
+    # Power profile: performance, balanced, power_save, max_battery
+    power_profile = "balanced";
+};
+
+zfs = {
+    # Enable ZFS pool management
+    enabled = true;
+
+    # Export pools after this many seconds of inactivity
+    inactivity_timeout_sec = 300;  # 5 minutes
+
+    # Allow manual export/import via CLI
+    manual_control = true;
+
+    # Export pools when running on battery
+    on_battery = true;
+
+    # Export pools on system sleep
+    on_sleep = true;
+
+    # Battery threshold for exporting pools (percent)
+    battery_threshold_percent = 20;
+
+    # Whitelist: only manage these pools (empty = all pools)
+    whitelist = [];
+
+    # Blacklist: never manage these pools (always exclude root pool)
+    blacklist = ["rpool", "tank"];
+};
+
+usb = {
+    # Enable USB power management
+    enabled = true;
+
+    # Autosuspend delay in milliseconds
+    autosuspend_delay_ms = 2000;
+
+    # Use different settings on battery
+    different_on_battery = true;
+    autosuspend_delay_battery_ms = 1000;
+
+    # Whitelist: never suspend these devices (by product ID)
+    whitelist = [];
+
+    # Blacklist: always suspend these devices
+    blacklist = [];
+};
+
+pci = {
+    # Enable PCI power management
+    enabled = true;
+
+    # Enable ASPM (Active State Power Management)
+    enable_aspm = true;
+
+    # Enable runtime PM for network devices
+    network_pm = true;
+
+    # Enable runtime PM for audio devices
+    audio_pm = true;
+
+    # Enable runtime PM for GPU (may cause issues)
+    gpu_pm = false;
+
+    # Whitelist: only manage these PCI devices
+    whitelist = [];
+
+    # Blacklist: never manage these PCI devices (e.g., critical storage)
+    blacklist = [];
+};
+
+cpu = {
+    # Enable CPU power management
+    enabled = true;
+
+    # Minimum number of online CPU cores
+    min_online_cores = 2;
+
+    # CPU frequency governor (schedutil, powersave, performance)
+    governor = "schedutil";
+
+    # Disable turbo boost
+    disable_turbo = false;
+
+    # Use different settings on battery
+    different_on_battery = true;
+    governor_battery = "powersave";
+    disable_turbo_battery = true;
+};

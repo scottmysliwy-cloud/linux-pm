@@ -1,0 +1,27 @@
+[Unit]
+Description=Advanced Linux Power Management Daemon
+Documentation=man:power-mgmt(8)
+After=multi-user.target zfs-import.target
+Wants=zfs-import.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/power-mgmt-daemon -f
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run /sys /proc
+ProtectKernelTunables=false
+ProtectKernelModules=false
+ProtectControlGroups=false
+
+[Install]
+WantedBy=multi-user.target
